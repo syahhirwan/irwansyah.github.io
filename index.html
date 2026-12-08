@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Irwansyah | Telecommunication Engineer</title>
+    <title>Irwansyah | Network & Telecommunication Engineer</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- LinkedIn Badge Script -->
     <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
 
@@ -20,13 +20,13 @@
             --text-grey: #666666;
             --border-color: #e0e0e0;
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
         body { font-family: 'Montserrat', sans-serif; color: #333; line-height: 1.6; background-color: var(--light-color); }
 
         /* Navigation */
         nav {
-            position: fixed; top: 0; width: 100%; background: rgba(44, 62, 80, 0.95);
+            position: fixed; top: 0; width: 100%; background: rgba(44, 62, 80, 0.96);
             padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000;
         }
         nav .logo { color: var(--white); font-size: 20px; font-weight: 800; letter-spacing: 1px; }
@@ -36,26 +36,35 @@
         nav ul li a:hover { color: var(--primary-color); }
 
         /* Sections */
-        section { padding: 100px 10%; }
+        section { padding: 90px 10%; }
         .section-title { font-size: 32px; font-weight: 800; color: var(--primary-color); margin-bottom: 40px; text-align: center; }
 
         /* Hero Section */
-        #home { height: 100vh; display: flex; align-items: center; background-color: var(--dark-color); color: var(--white); padding: 0 10%; }
-        .hero-content h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        #home { min-height: 100vh; display: flex; align-items: center; background-color: var(--dark-color); color: var(--white); padding: 110px 10% 60px; }
+        .hero-content h1 { font-size: 3.3rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
         .hero-content h1 span { color: var(--primary-color); }
-        .hero-content p { font-size: 1.2rem; max-width: 600px; margin-bottom: 30px; color: #bdc3c7; }
-        .btn { display: inline-block; background: var(--primary-color); color: var(--white); padding: 12px 30px; text-decoration: none; font-weight: 600; border-radius: 5px; transition: background 0.3s; }
+        .hero-content p { font-size: 1.15rem; max-width: 680px; margin-bottom: 30px; color: #bdc3c7; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 15px; }
+        .btn { display: inline-block; background: var(--primary-color); color: var(--white); padding: 12px 28px; text-decoration: none; font-weight: 600; border-radius: 5px; transition: background 0.3s; }
         .btn:hover { background: #c0392b; }
+        .btn-outline { background: transparent; border: 2px solid var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--dark-color); }
 
         /* About & Skills */
         #about { background-color: var(--white); }
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
         .skill-box { background: var(--light-color); padding: 20px; border-left: 4px solid var(--primary-color); margin-bottom: 20px; }
-        .skill-box h3 { color: var(--dark-color); margin-bottom: 10px; }
+        .skill-box h3 { color: var(--dark-color); margin-bottom: 10px; font-size: 17px; }
         .skill-box ul { padding-left: 20px; font-size: 14px; }
+        .skill-box li { margin-bottom: 6px; }
 
-        /* LinkedIn Badge Section Wrapper */
-        #experience { background-color: var(--light-color); text-align: center; }
+        /* Experience & LinkedIn */
+        #experience { background-color: var(--light-color); }
+        .exp-list { max-width: 950px; margin: 0 auto 45px; display: grid; gap: 20px; }
+        .exp-card { background: var(--white); padding: 22px 25px; border-radius: 6px; border-left: 4px solid var(--dark-color); box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        .exp-card h3 { color: var(--dark-color); font-size: 18px; margin-bottom: 4px; }
+        .exp-meta { font-size: 13px; color: var(--primary-color); font-weight: 600; margin-bottom: 10px; }
+        .exp-card p { font-size: 14px; color: #444; }
         .linkedin-badge-wrapper {
             display: flex;
             justify-content: center;
@@ -64,8 +73,30 @@
             overflow-x: auto;
         }
 
-        /* PDF Portfolio Section */
+        /* Projects & PDF Portfolio Section */
         #portfolio { background-color: var(--dark-color); color: var(--white); }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto 55px;
+        }
+        .project-card {
+            background: #34495e;
+            padding: 24px;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--white); }
+        .project-card p { font-size: 14px; color: #ecf0f1; margin-bottom: 14px; }
+        .project-tags { font-size: 12px; color: #f39c12; font-weight: 600; margin-bottom: 14px; }
+        .project-link { color: #ff7675; text-decoration: none; font-weight: 600; font-size: 13px; }
+        .project-link:hover { text-decoration: underline; }
+
         .pdf-container {
             width: 100%;
             max-width: 1000px;
@@ -77,7 +108,7 @@
         }
         .pdf-container iframe {
             width: 100%;
-            height: 800px;
+            height: 750px;
             border: none;
             border-radius: 4px;
         }
@@ -91,17 +122,18 @@
 
         /* Contact */
         #contact { background-color: var(--white); text-align: center; }
-        .contact-info { font-size: 18px; margin: 20px 0; }
+        .contact-info { font-size: 17px; margin: 20px 0; }
+        .contact-info p { margin-bottom: 10px; }
         .contact-info a { color: var(--linkedin-blue); text-decoration: none; font-weight: 600; }
 
         /* Responsive */
         @media (max-width: 768px) {
             .about-grid { grid-template-columns: 1fr; }
-            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h1 { font-size: 2.3rem; }
             nav { flex-direction: column; padding: 15px; }
-            nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            nav ul { margin-top: 12px; flex-wrap: wrap; justify-content: center; }
             nav ul li { margin: 5px 10px; }
-            .pdf-container iframe { height: 500px; }
+            .pdf-container iframe { height: 480px; }
         }
     </style>
 </head>
@@ -113,8 +145,8 @@
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#experience">LinkedIn Profile</a></li>
-            <li><a href="#portfolio">Featured Work</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#portfolio">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -122,9 +154,12 @@
     <!-- Header / Hero -->
     <header id="home">
         <div class="hero-content">
-            <h1>Telecommunication Engineer<br><span></span></h1>
-            <p>Building robust satellite infrastructure, delivering disciplined maintenance, and integrating intelligent digital technologies.</p>
-            <a href="#portfolio" class="btn">View Full Portfolio</a>
+            <h1>Irwansyah<span>.</span></h1>
+            <p>Network Engineer & Telecommunication Specialist in Greater Jakarta — handling enterprise network migrations, SD-WAN & routing/switching, server hardware maintenance, remote VSAT operations, and applied AI/software projects.</p>
+            <div class="hero-actions">
+                <a href="#portfolio" class="btn">Explore Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
         </div>
     </header>
 
@@ -134,51 +169,97 @@
         <div class="about-grid">
             <div>
                 <p style="margin-bottom: 15px; text-align: justify;">
-                    Telecommunication Engineering graduate from Telkom University with deep expertise in network infrastructure and digital technologies. Holds a professional certification as a <strong>MikroTik Certified Network Associate (MTCNA)</strong> and actively manages remote satellite infrastructure for the BAKTI AKSI project.
+                    Telecommunication Engineering graduate from Telkom University holding a <strong>MikroTik Certified Network Associate (MTCNA)</strong> certification. Currently working as a Network Engineer & Technical Support across Greater Jakarta, executing onsite enterprise network migrations, SD-WAN staging, router/switch deployments, and server hardware maintenance.
                 </p>
                 <p style="text-align: justify;">
-                    Proven hands-on field experience ranging from Fiber Optic termination and OSP mapping to designing Deep Learning models (CNN) for biometrics. I bridge operational field resilience with intelligent data analytics.
+                    Previously handled remote VSAT preventive/corrective maintenance for BAKTI AKSI and BAKTI PIM in Simeulue, FTTH outside plant & OTDR/OPM troubleshooting, and built applied software and deep learning pipelines in Kotlin, Python, TensorFlow/Keras, and React.
                 </p>
             </div>
             <div>
                 <div class="skill-box">
-                    <h3><i class="fas fa-satellite-dish"></i> Infrastructure & Networking</h3>
+                    <h3><i class="fas fa-network-wired"></i> Enterprise & Network Infrastructure</h3>
                     <ul>
-                        <li>VSAT Preventive & Corrective Maintenance (Hughes)</li>
-                        <li>Routing & Switching Protocols (RouterOS, Cisco IOS)</li>
-                        <li>Fiber Optic Splicing, OTDR, & OPM Testing</li>
+                        <li>FortiGate SD-WAN Staging & Troubleshooting, VeloCloud Edge checks</li>
+                        <li>Cisco IOS / IOS-XE Routers & Switches, MikroTik RouterOS (MTCNA)</li>
+                        <li>HPE ProLiant Server Hardware Maintenance, iLO & Storage Diagnostics</li>
+                        <li>Hughes VSAT Maintenance, Fiber Optic Splicing, OTDR & OPM Testing</li>
                     </ul>
                 </div>
                 <div class="skill-box">
-                    <h3><i class="fas fa-code"></i> Software & AI</h3>
+                    <h3><i class="fas fa-code"></i> Software, IoT & Applied AI</h3>
                     <ul>
-                        <li>Network Simulation (Atoll, GNS3, Packet Tracer)</li>
-                        <li>Python, Google Colab, & Pandas API Integration</li>
-                        <li>Deep Learning (CNN / MobileNetV2) & OpenCV</li>
+                        <li>Android (Kotlin, osmdroid, Retrofit/OkHttp), Node.js, Socket.IO, MongoDB</li>
+                        <li>Python, Flask, TensorFlow/Keras (CNN / U-Net / MobileNetV2), OpenCV, Scapy</li>
+                        <li>React, Vite, Tailwind CSS, Git/GitHub, Linux & Windows Tooling</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- LINKEDIN OFFICIAL BADGE SECTION -->
+    <!-- Experience & LinkedIn -->
     <section id="experience">
-        <h2 class="section-title">Professional LinkedIn Profile</h2>
-        <p style="margin-bottom: 30px; color: #555;">Connect directly with my official profile in real-time using the badge below:</p>
-        
+        <h2 class="section-title">Network Experience & LinkedIn</h2>
+        <div class="exp-list">
+            <div class="exp-card">
+                <h3>Network Engineer & Technical Support — PT HGT Services Indonesia</h3>
+                <div class="exp-meta">Greater Jakarta (Jakarta Barat, SCBD, Kemayoran, Bekasi, Cikarang, Karawang) · Nov 2026 – Present</div>
+                <p>Executing onsite enterprise network migrations, FortiGate SD-WAN staging and troubleshooting, Cisco router and switch deployments/upgrades, VeloCloud Edge checks, and HPE ProLiant server hardware maintenance.</p>
+            </div>
+            <div class="exp-card">
+                <h3>Project On-Site Engineer / VSAT Network Engineer — PT Ibinet Global Nusatindo</h3>
+                <div class="exp-meta">Kabupaten Simeulue, Aceh · Jul 2026 – Oct 2026 (3-Month Contract)</div>
+                <p>Managed preventive and corrective maintenance, antenna pointing, and transceiver/modem servicing on Hughes VSAT terminals and site routers for BAKTI AKSI and BAKTI PIM remote connectivity, including DATEK reporting.</p>
+            </div>
+            <div class="exp-card">
+                <h3>FTTH Technician & Technical Support — ION Network</h3>
+                <div class="exp-meta">Deli Serdang, North Sumatra · Jun 2026 – Jul 2026</div>
+                <p>Performed aerial fiber cable work, ODP servicing, optical link testing with OTDR and OPM, and WebGIS work order execution.</p>
+            </div>
+        </div>
+
+        <p style="text-align: center; margin-bottom: 20px; color: #555;">Connect with my LinkedIn profile:</p>
         <div class="linkedin-badge-wrapper">
-            <!-- LinkedIn Badge Code -->
             <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="large" data-theme="dark" data-type="HORIZONTAL" data-vanity="irwansyahhh" data-version="v1">
                 <a class="badge-base__link LI-simple-link" href="https://id.linkedin.com/in/irwansyahhh?trk=profile-badge">IRWANSYAH .</a>
             </div>
         </div>
     </section>
 
-    <!-- Interactive PDF Portfolio Section -->
+    <!-- Projects & PDF Portfolio Section -->
     <section id="portfolio">
-        <h2 class="section-title" style="color: var(--white);">Featured Works & Documents</h2>
-        <div class="pdf-container">
-            <!-- Ensure "PORTOFOLIO_IRWANSYAH_2.pdf" exists in your GitHub directory -->
+        <h2 class="section-title" style="color: var(--white);">Featured Projects & Portfolio</h2>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Android · Kotlin · osmdroid · Node.js · Socket.IO</div>
+                    <h3>BANTU-IN (Android & Realtime Backend)</h3>
+                    <p>On-demand service marketplace Android app with GPS tracking, Esri map tiles, HeiGIT road routing, active order cards, and Socket.IO chat backed by Node.js and MongoDB Atlas.</p>
+                </div>
+                <a class="project-link" href="https://github.com/syahhirwan/BANTU-IN-Android" target="_blank">View Repository →</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Python · Scapy · Wireshark · TensorFlow/Keras</div>
+                    <h3>Network Traffic Classification Pipeline</h3>
+                    <p>Machine learning and deep learning flow classification pipeline trained on packet captures to distinguish streaming and web browsing traffic patterns.</p>
+                </div>
+                <a class="project-link" href="https://github.com/syahhirwan" target="_blank">View GitHub Profile →</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Deep Learning · U-Net · MobileNetV2 · OpenCV</div>
+                    <h3>Lip Print Biometric Recognition (Lip Matchers)</h3>
+                    <p>Undergraduate research system combining U-Net segmentation, CLAHE/Gabor enhancement, and MobileNetV2 CNN for individual lip print identification.</p>
+                </div>
+                <a class="project-link" href="#portfolio-pdf">See Portfolio Document ↓</a>
+            </div>
+        </div>
+
+        <div id="portfolio-pdf" class="pdf-container">
             <iframe src="PORTOFOLIO_IRWANSYAH_2.pdf#toolbar=0" title="Irwansyah Portfolio">
                 Your browser does not support PDF iframes.
             </iframe>
@@ -191,11 +272,12 @@
     <!-- Contact -->
     <section id="contact">
         <h2 class="section-title">Let's Work Together</h2>
-        <p>Open for technical discussions, project collaborations, and new professional opportunities.</p>
+        <p>Open for technical discussions, engineering collaborations, and career opportunities.</p>
         <div class="contact-info">
             <p><i class="fas fa-envelope" style="color:var(--primary-color);"></i> <a href="mailto:syahi251508@gmail.com" style="color:var(--dark-color);">syahi251508@gmail.com</a></p>
             <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/irwansyahhh" target="_blank">linkedin.com/in/irwansyahhh</a></p>
-            <p style="margin-top: 15px; font-size: 14px; color: var(--text-grey);"><i class="fas fa-map-marker-alt"></i> Medan, North Sumatra | Available for Remote & On-site Roles</p>
+            <p><i class="fab fa-github" style="color:var(--dark-color);"></i> <a href="https://github.com/syahhirwan" target="_blank" style="color:var(--dark-color);">github.com/syahhirwan</a></p>
+            <p style="margin-top: 15px; font-size: 14px; color: var(--text-grey);"><i class="fas fa-map-marker-alt"></i> West Jakarta, Greater Jakarta · Originally from Medan, North Sumatra</p>
         </div>
     </section>
 
