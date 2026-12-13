@@ -144,7 +144,6 @@
         .ppt-btn-primary { background: var(--primary-color); }
         .ppt-btn-primary:hover { background: #c0392b; }
 
-        /* Rasio 16:9 mengikuti slide presentasi agar pas di HP & Laptop */
         .ppt-frame-wrapper {
             position: relative;
             width: 100%;
@@ -319,21 +318,21 @@
             <div class="ppt-toolbar">
                 <span class="ppt-toolbar-title"><i class="fas fa-file-powerpoint" style="color:var(--primary-color);"></i> Portfolio Presentation (.PPTX)</span>
                 <div class="ppt-toolbar-actions">
-                    <a id="ppt-fullscreen-btn" class="ppt-btn" href="./PORTOFOLIO_IRWANSYAH_2.pptx" target="_blank"><i class="fas fa-expand"></i> Fullscreen</a>
-                    <a class="ppt-btn pdf-btn-primary ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download><i class="fas fa-download"></i> Download PPTX</a>
+                    <a id="ppt-fullscreen-btn" class="ppt-btn" href="./PORTOFOLIO_IRWANSYAH_2.pptx" target="_blank" rel="noopener"><i class="fas fa-expand"></i> Fullscreen</a>
+                    <a id="ppt-download-btn" class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download><i class="fas fa-download"></i> Download PPTX</a>
                 </div>
             </div>
             <div class="ppt-frame-wrapper">
                 <iframe id="ppt-iframe" title="Irwansyah Portfolio Presentation" allowfullscreen></iframe>
                 <div id="ppt-local-fallback" class="ppt-local-fallback">
                     <i class="fas fa-file-powerpoint" style="font-size: 44px; color: var(--primary-color);"></i>
-                    <p style="max-width: 440px; font-size: 14px;">Slide PPTX akan otomatis tampil setelah di-upload ke GitHub Pages. Untuk membuka dari file lokal sekarang, unduh filenya:</p>
-                    <a class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download PPTX</a>
+                    <p id="ppt-fallback-text" style="max-width: 460px; font-size: 14px;">Memuat presentasi...</p>
+                    <a id="ppt-fallback-download" class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download PPTX</a>
                 </div>
             </div>
         </div>
         <div class="portfolio-note">
-            Having trouble viewing the slides? <a href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download Portfolio PPTX here</a>.
+            Having trouble viewing the slides? <a id="ppt-note-link" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download Portfolio PPTX here</a>.
         </div>
     </section>
 
@@ -350,23 +349,72 @@
     </section>
 
     <script>
-        (function () {
-            const pptFileName = 'PORTOFOLIO_IRWANSYAH_2.pptx';
+        (async function () {
+            const candidateFiles = [
+                'PORTOFOLIO_IRWANSYAH_2.pptx',
+                'portofolio_irwansyah_2.pptx',
+                'PORTOFOLIO_IRWANSYAH.pptx',
+                'portofolio_irwansyah.pptx'
+            ];
+
             const iframe = document.getElementById('ppt-iframe');
             const fallback = document.getElementById('ppt-local-fallback');
+            const fallbackText = document.getElementById('ppt-fallback-text');
             const fullscreenBtn = document.getElementById('ppt-fullscreen-btn');
+            const downloadBtn = document.getElementById('ppt-download-btn');
+            const fallbackDownload = document.getElementById('ppt-fallback-download');
+            const noteLink = document.getElementById('ppt-note-link');
 
-            if (window.location.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-                const publicPptUrl = new URL(pptFileName, window.location.href).href;
-                const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicPptUrl);
-                const viewUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(publicPptUrl);
+            const isPublicHttp = window.location.protocol.startsWith('http') &&
+                !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-                iframe.src = embedUrl;
-                fullscreenBtn.href = viewUrl;
-            } else {
+            if (!isPublicHttp) {
                 iframe.style.display = 'none';
                 fallback.style.display = 'flex';
+                fallbackText.textContent = 'Microsoft 365 Viewer hanya berjalan setelah halaman di-hosting online (GitHub Pages). Unduh file di bawah untuk membuka secara lokal:';
+                return;
             }
+
+            // Pastikan base directory selalu berakhir dengan '/' meskipun URL diakses tanpa trailing slash
+            let cleanPath = window.location.pathname;
+            if (cleanPath.endsWith('.html')) {
+                cleanPath = cleanPath.substring(0, cleanPath.lastIndexOf('/') + 1);
+            } else if (!cleanPath.endsWith('/')) {
+                cleanPath += '/';
+            }
+            const baseDir = window.location.origin + cleanPath;
+
+            let resolvedUrl = null;
+            for (const fileName of candidateFiles) {
+                const testUrl = baseDir + encodeURIComponent(fileName);
+                try {
+                    const res = await fetch(testUrl, { method: 'HEAD' });
+                    if (res.ok) {
+                        resolvedUrl = testUrl;
+                        break;
+                    }
+                } catch (e) {
+                    // Lanjut cek kandidat berikutnya
+                }
+            }
+
+            if (!resolvedUrl) {
+                iframe.style.display = 'none';
+                fallback.style.display = 'flex';
+                fallbackText.innerHTML = 'File <strong>PORTOFOLIO_IRWANSYAH_2.pptx</strong> belum ditemukan di repository <code>' + baseDir + '</code>. Pastikan file sudah di-upload sejajar dengan <code>index.html</code>.';
+                return;
+            }
+
+            // Sync semua tombol download ke URL file yang terdeteksi
+            downloadBtn.href = resolvedUrl;
+            fallbackDownload.href = resolvedUrl;
+            noteLink.href = resolvedUrl;
+
+            const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(resolvedUrl);
+            const viewUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(resolvedUrl);
+
+            iframe.src = embedUrl;
+            fullscreenBtn.href = viewUrl;
         })();
     </script>
 
