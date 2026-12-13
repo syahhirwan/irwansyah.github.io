@@ -10,6 +10,9 @@
     <!-- LinkedIn Badge Script -->
     <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
 
+    <!-- PDF.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
     <style>
         :root {
             --primary-color: #e74c3c;
@@ -103,7 +106,7 @@
             max-width: 1000px;
             margin: 0 auto;
             background: #fff;
-            padding: 12px;
+            padding: 14px;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
@@ -113,9 +116,9 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            padding: 8px 6px 12px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--border-color);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: var(--dark-color);
         }
         .pdf-toolbar-title {
@@ -131,7 +134,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 14px;
+            padding: 8px 14px;
             font-size: 12px;
             font-weight: 600;
             border-radius: 5px;
@@ -144,30 +147,29 @@
         .pdf-btn-primary { background: var(--primary-color); }
         .pdf-btn-primary:hover { background: #c0392b; }
 
-        .pdf-frame-wrapper {
-            position: relative;
-            width: 100%;
-            height: 750px;
-            background: #f8f9fa;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        .pdf-frame-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-        .pdf-local-fallback {
-            display: none;
-            height: 100%;
-            padding: 30px 20px;
-            text-align: center;
-            color: var(--dark-color);
+        .pdf-pages-box {
+            max-height: 80vh;
+            overflow-y: auto;
+            background: #e9ecef;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             gap: 14px;
+        }
+        .pdf-pages-box canvas {
+            width: 100% !important;
+            height: auto !important;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .pdf-status {
+            color: var(--dark-color);
+            font-size: 14px;
+            padding: 30px 15px;
+            text-align: center;
         }
         .portfolio-note {
             text-align: center;
@@ -191,7 +193,7 @@
             nav { flex-direction: column; padding: 15px; }
             nav ul { margin-top: 12px; flex-wrap: wrap; justify-content: center; }
             nav ul li { margin: 5px 10px; }
-            .pdf-frame-wrapper { height: 72vh; min-height: 460px; }
+            .pdf-pages-box { max-height: 75vh; padding: 8px; }
         }
     </style>
 </head>
@@ -315,23 +317,18 @@
 
         <div id="portfolio-pdf" class="pdf-container">
             <div class="pdf-toolbar">
-                <span class="pdf-toolbar-title"><i class="fas fa-file-pdf" style="color:var(--primary-color);"></i> PORTOFOLIO_IRWANSYAH_2.pdf</span>
+                <span class="pdf-toolbar-title"><i class="fas fa-file-pdf" style="color:var(--primary-color);"></i> Portfolio Document</span>
                 <div class="pdf-toolbar-actions">
-                    <a class="pdf-btn" href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank"><i class="fas fa-external-link-alt"></i> Open Fullscreen</a>
-                    <a class="pdf-btn pdf-btn-primary" href="PORTOFOLIO_IRWANSYAH_2.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+                    <a class="pdf-btn" href="./PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank"><i class="fas fa-external-link-alt"></i> Open PDF</a>
+                    <a class="pdf-btn pdf-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pdf" download><i class="fas fa-download"></i> Download PDF</a>
                 </div>
             </div>
-            <div class="pdf-frame-wrapper">
-                <iframe id="portfolio-iframe" src="PORTOFOLIO_IRWANSYAH_2.pdf#toolbar=0&view=FitH" title="Irwansyah Portfolio"></iframe>
-                <div id="pdf-local-fallback" class="pdf-local-fallback">
-                    <i class="fas fa-file-pdf" style="font-size: 42px; color: var(--primary-color);"></i>
-                    <p style="max-width: 420px; font-size: 14px;">Browser HP tidak mendukung preview PDF lokal secara langsung. Buka atau unduh dokumen melalui tombol di bawah:</p>
-                    <a class="pdf-btn pdf-btn-primary" href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank">Buka Dokumen Portofolio</a>
-                </div>
+            <div id="pdf-pages" class="pdf-pages-box">
+                <div id="pdf-status" class="pdf-status">Loading portfolio pages...</div>
             </div>
         </div>
         <div class="portfolio-note">
-            Having trouble viewing the document? <a href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank">Open or Download Portfolio PDF here</a>.
+            Having trouble viewing the document? <a href="./PORTOFOLIO_IRWANSYAH_2.pdf" download>Download Portfolio PDF here</a>.
         </div>
     </section>
 
@@ -348,19 +345,30 @@
     </section>
 
     <script>
-        (function () {
-            const iframe = document.getElementById('portfolio-iframe');
-            const fallback = document.getElementById('pdf-local-fallback');
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+        (async function () {
+            const pdfUrl = './PORTOFOLIO_IRWANSYAH_2.pdf';
+            const container = document.getElementById('pdf-pages');
+            const statusEl = document.getElementById('pdf-status');
 
-            if (isMobile) {
-                if (window.location.protocol.startsWith('http')) {
-                    const pdfUrl = new URL('PORTOFOLIO_IRWANSYAH_2.pdf', window.location.href).href;
-                    iframe.src = 'https://docs.google.com/gview?url=' + encodeURIComponent(pdfUrl) + '&embedded=true';
-                } else {
-                    iframe.style.display = 'none';
-                    fallback.style.display = 'flex';
+            try {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+                statusEl.remove();
+
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale: 1.6 });
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    container.appendChild(canvas);
+
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
                 }
+            } catch (err) {
+                statusEl.innerHTML = 'File <strong>PORTOFOLIO_IRWANSYAH_2.pdf</strong> belum ditemukan di folder yang sama.<br>Gunakan tombol <strong>Download PDF</strong> di atas atau pastikan nama file di GitHub sesuai.';
             }
         })();
     </script>
