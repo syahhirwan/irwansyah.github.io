@@ -73,7 +73,7 @@
             overflow-x: auto;
         }
 
-        /* Projects & Slide Portfolio Section */
+        /* Projects & PPTX Portfolio Section */
         #portfolio { background-color: var(--dark-color); color: var(--white); }
         .project-grid {
             display: grid;
@@ -98,38 +98,36 @@
         .project-link { color: #ff7675; text-decoration: none; font-weight: 600; font-size: 13px; }
         .project-link:hover { text-decoration: underline; }
 
-        /* Slide Viewer */
-        .slide-deck-container {
+        .ppt-container {
             width: 100%;
             max-width: 1000px;
             margin: 0 auto;
-            background: #1a252f;
-            padding: 16px;
-            border-radius: 10px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.35);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: #fff;
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        .slide-toolbar {
+        .ppt-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
             padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 12px;
+            color: var(--dark-color);
         }
-        .slide-toolbar-title {
+        .ppt-toolbar-title {
             font-size: 14px;
             font-weight: 700;
-            color: var(--white);
         }
-        .slide-toolbar-actions {
+        .ppt-toolbar-actions {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
-        .slide-btn {
+        .ppt-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -138,101 +136,41 @@
             font-weight: 600;
             border-radius: 5px;
             text-decoration: none;
-            border: none;
-            cursor: pointer;
-            background: #34495e;
+            background: var(--dark-color);
             color: var(--white);
             transition: background 0.2s;
         }
-        .slide-btn:hover { background: #46627f; }
-        .slide-btn-primary { background: var(--primary-color); }
-        .slide-btn-primary:hover { background: #c0392b; }
+        .ppt-btn:hover { background: #1a252f; }
+        .ppt-btn-primary { background: var(--primary-color); }
+        .ppt-btn-primary:hover { background: #c0392b; }
 
-        .slide-stage {
+        /* Rasio 16:9 mengikuti slide presentasi agar pas di HP & Laptop */
+        .ppt-frame-wrapper {
             position: relative;
             width: 100%;
-            background: #111820;
+            aspect-ratio: 16 / 10;
+            min-height: 320px;
+            background: #1e272e;
             border-radius: 6px;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 280px;
-            user-select: none;
         }
-        .slide-stage img {
+        .ppt-frame-wrapper iframe {
             width: 100%;
-            height: auto;
-            display: block;
-            object-fit: contain;
-        }
-        .slide-error-box {
-            display: none;
-            padding: 36px 24px;
-            text-align: center;
-            color: #ecf0f1;
-            max-width: 520px;
-        }
-        .slide-error-box code {
-            background: rgba(255,255,255,0.12);
-            padding: 2px 6px;
-            border-radius: 4px;
-            color: #ff7675;
-        }
-        .slide-nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(26, 37, 47, 0.78);
-            color: var(--white);
-            border: 1px solid rgba(255,255,255,0.2);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-            z-index: 2;
-        }
-        .slide-nav-arrow:hover { background: var(--primary-color); }
-        .slide-prev { left: 12px; }
-        .slide-next { right: 12px; }
-
-        .slide-controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .slide-counter {
-            font-size: 13px;
-            font-weight: 600;
-            color: #bdc3c7;
-        }
-        .slide-dots {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .slide-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
+            height: 100%;
             border: none;
-            background: #576574;
-            cursor: pointer;
-            padding: 0;
+            display: block;
         }
-        .slide-dot.active {
-            background: var(--primary-color);
-            transform: scale(1.2);
+        .ppt-local-fallback {
+            display: none;
+            height: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--white);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
         }
-
         .portfolio-note {
             text-align: center;
             margin-top: 15px;
@@ -255,7 +193,7 @@
             nav { flex-direction: column; padding: 15px; }
             nav ul { margin-top: 12px; flex-wrap: wrap; justify-content: center; }
             nav ul li { margin: 5px 10px; }
-            .slide-nav-arrow { width: 34px; height: 34px; font-size: 13px; }
+            .ppt-frame-wrapper { aspect-ratio: 4 / 3; min-height: 280px; }
         }
     </style>
 </head>
@@ -348,7 +286,7 @@
         </div>
     </section>
 
-    <!-- Projects & Slide Portfolio Section -->
+    <!-- Projects & PPTX Portfolio Section -->
     <section id="portfolio">
         <h2 class="section-title" style="color: var(--white);">Featured Projects & Portfolio</h2>
 
@@ -372,42 +310,30 @@
                 </div>
                 <div class="project-links">
                     <a class="project-link" href="https://github.com/irsyad0/LipMatchers" target="_blank">View Repository →</a>
-                    <a class="project-link" href="#portfolio-slides">See Portfolio Slides ↓</a>
+                    <a class="project-link" href="#portfolio-slides">See Presentation Deck ↓</a>
                 </div>
             </div>
         </div>
 
-        <div id="portfolio-slides" class="slide-deck-container">
-            <div class="slide-toolbar">
-                <span class="slide-toolbar-title"><i class="fas fa-desktop" style="color:var(--primary-color);"></i> Portfolio Presentation Deck</span>
-                <div class="slide-toolbar-actions">
-                    <button type="button" id="fullscreen-slide-btn" class="slide-btn"><i class="fas fa-expand"></i> Fullscreen</button>
-                    <a class="slide-btn slide-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+        <div id="portfolio-slides" class="ppt-container">
+            <div class="ppt-toolbar">
+                <span class="ppt-toolbar-title"><i class="fas fa-file-powerpoint" style="color:var(--primary-color);"></i> Portfolio Presentation (.PPTX)</span>
+                <div class="ppt-toolbar-actions">
+                    <a id="ppt-fullscreen-btn" class="ppt-btn" href="./PORTOFOLIO_IRWANSYAH_2.pptx" target="_blank"><i class="fas fa-expand"></i> Fullscreen</a>
+                    <a class="ppt-btn pdf-btn-primary ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download><i class="fas fa-download"></i> Download PPTX</a>
                 </div>
             </div>
-
-            <div id="slide-stage" class="slide-stage">
-                <img id="current-slide-img" alt="Portfolio Slide 1">
-                <div id="slide-error-box" class="slide-error-box">
-                    <i class="fas fa-image" style="font-size: 36px; color: var(--primary-color); margin-bottom: 10px;"></i>
-                    <p style="font-size: 14px; margin-bottom: 8px;">Gambar slide ke-<span id="missing-slide-num">1</span> belum ditemukan di repository.</p>
-                    <p style="font-size: 12px; color: #bdc3c7;">Pastikan file gambar slide telah di-upload ke GitHub dengan nama <code>slides/slide1.jpg</code> (atau <code>Slide1.JPG</code>).</p>
-                </div>
-                <button type="button" id="prev-slide" class="slide-nav-arrow slide-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
-                <button type="button" id="next-slide" class="slide-nav-arrow slide-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
-            </div>
-
-            <div class="slide-controls-bar">
-                <span id="slide-counter" class="slide-counter">Slide 1 of 6</span>
-                <div id="slide-dots" class="slide-dots"></div>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" id="prev-btn-bottom" class="slide-btn">← Prev</button>
-                    <button type="button" id="next-btn-bottom" class="slide-btn">Next →</button>
+            <div class="ppt-frame-wrapper">
+                <iframe id="ppt-iframe" title="Irwansyah Portfolio Presentation" allowfullscreen></iframe>
+                <div id="ppt-local-fallback" class="ppt-local-fallback">
+                    <i class="fas fa-file-powerpoint" style="font-size: 44px; color: var(--primary-color);"></i>
+                    <p style="max-width: 440px; font-size: 14px;">Slide PPTX akan otomatis tampil setelah di-upload ke GitHub Pages. Untuk membuka dari file lokal sekarang, unduh filenya:</p>
+                    <a class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download PPTX</a>
                 </div>
             </div>
         </div>
         <div class="portfolio-note">
-            Prefer the full document? <a href="./PORTOFOLIO_IRWANSYAH_2.pdf" download>Download Portfolio PDF here</a>.
+            Having trouble viewing the slides? <a href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download Portfolio PPTX here</a>.
         </div>
     </section>
 
@@ -425,99 +351,22 @@
 
     <script>
         (function () {
-            const totalSlides = 6; // Ubah angka ini sesuai jumlah slide milikmu
-            let currentIndex = 0;
-            let candidateIdx = 0;
+            const pptFileName = 'PORTOFOLIO_IRWANSYAH_2.pptx';
+            const iframe = document.getElementById('ppt-iframe');
+            const fallback = document.getElementById('ppt-local-fallback');
+            const fullscreenBtn = document.getElementById('ppt-fullscreen-btn');
 
-            const imgEl = document.getElementById('current-slide-img');
-            const errorBox = document.getElementById('slide-error-box');
-            const missingNumEl = document.getElementById('missing-slide-num');
-            const counterEl = document.getElementById('slide-counter');
-            const dotsEl = document.getElementById('slide-dots');
-            const stageEl = document.getElementById('slide-stage');
+            if (window.location.protocol.startsWith('http') && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+                const publicPptUrl = new URL(pptFileName, window.location.href).href;
+                const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(publicPptUrl);
+                const viewUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(publicPptUrl);
 
-            function getCandidates(slideNumber) {
-                return [
-                    `./slides/slide${slideNumber}.jpg`,
-                    `./slides/Slide${slideNumber}.JPG`,
-                    `./slides/Slide${slideNumber}.jpg`,
-                    `./slides/slide${slideNumber}.png`,
-                    `./slides/Slide${slideNumber}.PNG`,
-                    `./slide${slideNumber}.jpg`,
-                    `./Slide${slideNumber}.JPG`,
-                    `./Slide${slideNumber}.jpg`,
-                    `./slide${slideNumber}.png`
-                ];
+                iframe.src = embedUrl;
+                fullscreenBtn.href = viewUrl;
+            } else {
+                iframe.style.display = 'none';
+                fallback.style.display = 'flex';
             }
-
-            for (let i = 0; i < totalSlides; i++) {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
-                dot.ariaLabel = 'Go to slide ' + (i + 1);
-                dot.addEventListener('click', () => showSlide(i));
-                dotsEl.appendChild(dot);
-            }
-
-            imgEl.addEventListener('load', () => {
-                imgEl.style.display = 'block';
-                errorBox.style.display = 'none';
-            });
-
-            imgEl.addEventListener('error', () => {
-                const candidates = getCandidates(currentIndex + 1);
-                candidateIdx++;
-                if (candidateIdx < candidates.length) {
-                    imgEl.src = candidates[candidateIdx];
-                } else {
-                    imgEl.style.display = 'none';
-                    missingNumEl.textContent = currentIndex + 1;
-                    errorBox.style.display = 'block';
-                }
-            });
-
-            function showSlide(index) {
-                currentIndex = (index + totalSlides) % totalSlides;
-                candidateIdx = 0;
-                const candidates = getCandidates(currentIndex + 1);
-                imgEl.alt = 'Portfolio Slide ' + (currentIndex + 1);
-                imgEl.src = candidates[0];
-
-                counterEl.textContent = 'Slide ' + (currentIndex + 1) + ' of ' + totalSlides;
-                const dots = dotsEl.querySelectorAll('.slide-dot');
-                dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-            }
-
-            document.getElementById('prev-slide').addEventListener('click', () => showSlide(currentIndex - 1));
-            document.getElementById('next-slide').addEventListener('click', () => showSlide(currentIndex + 1));
-            document.getElementById('prev-btn-bottom').addEventListener('click', () => showSlide(currentIndex - 1));
-            document.getElementById('next-btn-bottom').addEventListener('click', () => showSlide(currentIndex + 1));
-
-            document.getElementById('fullscreen-slide-btn').addEventListener('click', () => {
-                if (stageEl.requestFullscreen) {
-                    stageEl.requestFullscreen();
-                } else if (imgEl.webkitRequestFullscreen) {
-                    imgEl.webkitRequestFullscreen();
-                }
-            });
-
-            let touchStartX = 0;
-            stageEl.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].screenX;
-            }, { passive: true });
-            stageEl.addEventListener('touchend', (e) => {
-                const diff = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diff) > 40) {
-                    showSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
-                }
-            }, { passive: true });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
-                if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
-            });
-
-            showSlide(0);
         })();
     </script>
 
