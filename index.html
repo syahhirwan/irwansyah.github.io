@@ -69,4 +69,301 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        /* Projects & PDF Portfolio Section */
+        #portfolio { background-color: var(--dark-color); color: var(--white); }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto 55px;
+        }
+        .project-card {
+            background: #34495e;
+            padding: 24px;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card h3 { font-size: 18px; margin-bottom: 10px; color: var(--white); }
+        .project-card p { font-size: 14px; color: #ecf0f1; margin-bottom: 14px; }
+        .project-tags { font-size: 12px; color: #f39c12; font-weight: 600; margin-bottom: 14px; }
+        .project-links { display: flex; flex-wrap: wrap; gap: 16px; }
+        .project-link { color: #ff7675; text-decoration: none; font-weight: 600; font-size: 13px; }
+        .project-link:hover { text-decoration: underline; }
+
+        .pdf-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .pdf-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 6px 12px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        .pdf-toolbar-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .pdf-toolbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .pdf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 5px;
+            text-decoration: none;
+            background: var(--dark-color);
+            color: var(--white);
+            transition: background 0.2s;
+        }
+        .pdf-btn:hover { background: #1a252f; }
+        .pdf-btn-primary { background: var(--primary-color); }
+        .pdf-btn-primary:hover { background: #c0392b; }
+
+        .pdf-frame-wrapper {
+            position: relative;
+            width: 100%;
+            height: 750px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .pdf-frame-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        .pdf-local-fallback {
+            display: none;
+            height: 100%;
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--dark-color);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+        }
+        .portfolio-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+        .portfolio-note a { color: var(--primary-color); text-decoration: none; font-weight: bold; }
+
+        /* Contact */
+        #contact { background-color: var(--white); text-align: center; }
+        .contact-info { font-size: 17px; margin: 20px 0; }
+        .contact-info p { margin-bottom: 10px; }
+        .contact-info a { color: var(--linkedin-blue); text-decoration: none; font-weight: 600; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section { padding: 70px 6%; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.3rem; }
+            nav { flex-direction: column; padding: 15px; }
+            nav ul { margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+            nav ul li { margin: 5px 10px; }
+            .pdf-frame-wrapper { height: 72vh; min-height: 460px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">IRWANSYAH.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#portfolio">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header / Hero -->
+    <header id="home">
+        <div class="hero-content">
+            <h1>Irwansyah<span>.</span></h1>
+            <p>Network Engineer & Telecommunication Specialist in Greater Jakarta — handling enterprise network migrations, SD-WAN & routing/switching, server hardware maintenance, remote VSAT operations, and applied AI/software projects.</p>
+            <div class="hero-actions">
+                <a href="#portfolio" class="btn">Explore Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- About & Skills -->
+    <section id="about">
+        <h2 class="section-title">About & Skills</h2>
+        <div class="about-grid">
+            <div>
+                <p style="margin-bottom: 15px; text-align: justify;">
+                    Telecommunication Engineering graduate from Telkom University holding a <strong>MikroTik Certified Network Associate (MTCNA)</strong> certification. Currently working as a Network Engineer & Technical Support across Greater Jakarta, executing onsite enterprise network migrations, SD-WAN staging, router/switch deployments, and server hardware maintenance.
+                </p>
+                <p style="text-align: justify;">
+                    Previously handled remote VSAT preventive/corrective maintenance for BAKTI AKSI and BAKTI PIM in Simeulue, FTTH outside plant & OTDR/OPM troubleshooting, and built applied software and deep learning pipelines in Kotlin, Python, TensorFlow/Keras, and React.
+                </p>
+            </div>
+            <div>
+                <div class="skill-box">
+                    <h3><i class="fas fa-network-wired"></i> Enterprise & Network Infrastructure</h3>
+                    <ul>
+                        <li>FortiGate SD-WAN Staging & Troubleshooting, VeloCloud Edge checks</li>
+                        <li>Cisco IOS / IOS-XE Routers & Switches, MikroTik RouterOS (MTCNA)</li>
+                        <li>HPE ProLiant Server Hardware Maintenance, iLO & Storage Diagnostics</li>
+                        <li>Hughes VSAT Maintenance, Fiber Optic Splicing, OTDR & OPM Testing</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h3><i class="fas fa-code"></i> Software, IoT & Applied AI</h3>
+                    <ul>
+                        <li>Android (Kotlin, osmdroid, Retrofit/OkHttp), Node.js, Socket.IO, MongoDB</li>
+                        <li>Python, Flask, TensorFlow/Keras (CNN / U-Net / MobileNetV2), OpenCV</li>
+                        <li>React, Vite, Tailwind CSS, Git/GitHub, Linux & Windows Tooling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & LinkedIn -->
+    <section id="experience">
+        <h2 class="section-title">Network Experience & LinkedIn</h2>
+        <div class="exp-list">
+            <div class="exp-card">
+                <h3>Network Engineer — PT HGT Services Indonesia</h3>
+                <div class="exp-meta">West Jakarta, Indonesia · Nov 2026 – Present</div>
+                <p>Executing onsite enterprise network migrations, FortiGate SD-WAN staging and troubleshooting, Cisco router and switch deployments/upgrades, VeloCloud Edge checks, and HPE ProLiant server hardware maintenance.</p>
+            </div>
+            <div class="exp-card">
+                <h3>Project On-Site Engineer / VSAT Network Engineer — PT Ibinet Global Nusatindo</h3>
+                <div class="exp-meta">Aceh, Indonesia · Jul 2026 – Oct 2026 (3-Month Contract)</div>
+                <p>Managed preventive and corrective maintenance, antenna pointing, and transceiver/modem servicing on Hughes VSAT terminals and site routers for BAKTI AKSI and BAKTI PIM remote connectivity, including DATEK reporting.</p>
+            </div>
+            <div class="exp-card">
+                <h3>FTTH Technician & Technical Support — ION Network</h3>
+                <div class="exp-meta">North Sumatra, Indonesia · Jun 2026 – Jul 2026</div>
+                <p>Performed aerial fiber cable work, ODP servicing, optical link testing with OTDR and OPM, and WebGIS work order execution.</p>
+            </div>
+        </div>
+
+        <p style="text-align: center; margin-bottom: 20px; color: #555;">Connect with my LinkedIn profile:</p>
+        <div class="linkedin-badge-wrapper">
+            <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="large" data-theme="dark" data-type="HORIZONTAL" data-vanity="irwansyahhh" data-version="v1">
+                <a class="badge-base__link LI-simple-link" href="https://id.linkedin.com/in/irwansyahhh?trk=profile-badge">IRWANSYAH .</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects & PDF Portfolio Section -->
+    <section id="portfolio">
+        <h2 class="section-title" style="color: var(--white);">Featured Projects & Portfolio</h2>
+
+        <div class="project-grid">
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Android · Kotlin · osmdroid · Node.js · Socket.IO</div>
+                    <h3>BANTU-IN (Android & Realtime Backend)</h3>
+                    <p>On-demand service marketplace Android app with GPS tracking, Esri map tiles, HeiGIT road routing, active order cards, and Socket.IO chat backed by Node.js and MongoDB Atlas.</p>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/syahhirwan/BANTU-IN-Android" target="_blank">View Repository →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Deep Learning · U-Net · MobileNetV2 · OpenCV · PHP/MySQL</div>
+                    <h3>Lip Print Biometric Recognition (Lip Matchers)</h3>
+                    <p>Undergraduate research system combining U-Net segmentation, CLAHE/Gabor enhancement, and MobileNetV2 CNN with a web dashboard for individual lip print identification.</p>
+                </div>
+                <div class="project-links">
+                    <a class="project-link" href="https://github.com/irsyad0/LipMatchers" target="_blank">View Repository →</a>
+                    <a class="project-link" href="#portfolio-pdf">See Portfolio Document ↓</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="portfolio-pdf" class="pdf-container">
+            <div class="pdf-toolbar">
+                <span class="pdf-toolbar-title"><i class="fas fa-file-pdf" style="color:var(--primary-color);"></i> PORTOFOLIO_IRWANSYAH_2.pdf</span>
+                <div class="pdf-toolbar-actions">
+                    <a class="pdf-btn" href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank"><i class="fas fa-external-link-alt"></i> Open Fullscreen</a>
+                    <a class="pdf-btn pdf-btn-primary" href="PORTOFOLIO_IRWANSYAH_2.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+                </div>
+            </div>
+            <div class="pdf-frame-wrapper">
+                <iframe id="portfolio-iframe" src="PORTOFOLIO_IRWANSYAH_2.pdf#toolbar=0&view=FitH" title="Irwansyah Portfolio"></iframe>
+                <div id="pdf-local-fallback" class="pdf-local-fallback">
+                    <i class="fas fa-file-pdf" style="font-size: 42px; color: var(--primary-color);"></i>
+                    <p style="max-width: 420px; font-size: 14px;">Browser HP tidak mendukung preview PDF lokal secara langsung. Buka atau unduh dokumen melalui tombol di bawah:</p>
+                    <a class="pdf-btn pdf-btn-primary" href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank">Buka Dokumen Portofolio</a>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio-note">
+            Having trouble viewing the document? <a href="PORTOFOLIO_IRWANSYAH_2.pdf" target="_blank">Open or Download Portfolio PDF here</a>.
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2 class="section-title">Let's Work Together</h2>
+        <p>Open for technical discussions, engineering collaborations, and career opportunities.</p>
+        <div class="contact-info">
+            <p><i class="fas fa-envelope" style="color:var(--primary-color);"></i> <a href="mailto:syahi251508@gmail.com" style="color:var(--dark-color);">syahi251508@gmail.com</a></p>
+            <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/irwansyahhh" target="_blank">linkedin.com/in/irwansyahhh</a></p>
+            <p><i class="fab fa-github" style="color:var(--dark-color);"></i> <a href="https://github.com/syahhirwan" target="_blank" style="color:var(--dark-color);">github.com/syahhirwan</a></p>
+            <p style="margin-top: 15px; font-size: 14px; color: var(--text-grey);"><i class="fas fa-map-marker-alt"></i> West Jakarta, Greater Jakarta · Originally from Medan, North Sumatra</p>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            const iframe = document.getElementById('portfolio-iframe');
+            const fallback = document.getElementById('pdf-local-fallback');
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+            if (isMobile) {
+                if (window.location.protocol.startsWith('http')) {
+                    const pdfUrl = new URL('PORTOFOLIO_IRWANSYAH_2.pdf', window.location.href).href;
+                    iframe.src = 'https://docs.google.com/gview?url=' + encodeURIComponent(pdfUrl) + '&embedded=true';
+                } else {
+                    iframe.style.display = 'none';
+                    fallback.style.display = 'flex';
+                }
+            }
+        })();
+    </script>
+
+</body>
+</html>
