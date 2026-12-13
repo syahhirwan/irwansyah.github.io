@@ -10,6 +10,9 @@
     <!-- LinkedIn Badge Script -->
     <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
 
+    <!-- PDF.js Library (Render PDF langsung di HP & Laptop) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
     <style>
         :root {
             --primary-color: #e74c3c;
@@ -73,7 +76,7 @@
             overflow-x: auto;
         }
 
-        /* Projects & PPTX Portfolio Section */
+        /* Projects & PDF Portfolio Section */
         #portfolio { background-color: var(--dark-color); color: var(--white); }
         .project-grid {
             display: grid;
@@ -98,7 +101,7 @@
         .project-link { color: #ff7675; text-decoration: none; font-weight: 600; font-size: 13px; }
         .project-link:hover { text-decoration: underline; }
 
-        .ppt-container {
+        .pdf-container {
             width: 100%;
             max-width: 1000px;
             margin: 0 auto;
@@ -107,7 +110,7 @@
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
-        .ppt-toolbar {
+        .pdf-toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -118,16 +121,16 @@
             margin-bottom: 12px;
             color: var(--dark-color);
         }
-        .ppt-toolbar-title {
+        .pdf-toolbar-title {
             font-size: 14px;
             font-weight: 700;
         }
-        .ppt-toolbar-actions {
+        .pdf-toolbar-actions {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
-        .ppt-btn {
+        .pdf-btn {
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -140,35 +143,33 @@
             color: var(--white);
             transition: background 0.2s;
         }
-        .ppt-btn:hover { background: #1a252f; }
-        .ppt-btn-primary { background: var(--primary-color); }
-        .ppt-btn-primary:hover { background: #c0392b; }
+        .pdf-btn:hover { background: #1a252f; }
+        .pdf-btn-primary { background: var(--primary-color); }
+        .pdf-btn-primary:hover { background: #c0392b; }
 
-        .ppt-frame-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            min-height: 320px;
-            background: #1e272e;
+        .pdf-pages-box {
+            max-height: 82vh;
+            overflow-y: auto;
+            background: #e9ecef;
+            padding: 12px;
             border-radius: 6px;
-            overflow: hidden;
-        }
-        .ppt-frame-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
-        .ppt-local-fallback {
-            display: none;
-            height: 100%;
-            padding: 30px 20px;
-            text-align: center;
-            color: var(--white);
+            display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             gap: 14px;
+        }
+        .pdf-pages-box canvas {
+            width: 100% !important;
+            height: auto !important;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .pdf-status {
+            color: var(--dark-color);
+            font-size: 14px;
+            padding: 35px 15px;
+            text-align: center;
         }
         .portfolio-note {
             text-align: center;
@@ -192,7 +193,7 @@
             nav { flex-direction: column; padding: 15px; }
             nav ul { margin-top: 12px; flex-wrap: wrap; justify-content: center; }
             nav ul li { margin: 5px 10px; }
-            .ppt-frame-wrapper { aspect-ratio: 4 / 3; min-height: 280px; }
+            .pdf-pages-box { max-height: 76vh; padding: 8px; }
         }
     </style>
 </head>
@@ -285,7 +286,7 @@
         </div>
     </section>
 
-    <!-- Projects & PPTX Portfolio Section -->
+    <!-- Projects & PDF Portfolio Section -->
     <section id="portfolio">
         <h2 class="section-title" style="color: var(--white);">Featured Projects & Portfolio</h2>
 
@@ -309,30 +310,25 @@
                 </div>
                 <div class="project-links">
                     <a class="project-link" href="https://github.com/irsyad0/LipMatchers" target="_blank">View Repository →</a>
-                    <a class="project-link" href="#portfolio-slides">See Presentation Deck ↓</a>
+                    <a class="project-link" href="#portfolio-pdf">See Portfolio Document ↓</a>
                 </div>
             </div>
         </div>
 
-        <div id="portfolio-slides" class="ppt-container">
-            <div class="ppt-toolbar">
-                <span class="ppt-toolbar-title"><i class="fas fa-file-powerpoint" style="color:var(--primary-color);"></i> Portfolio Presentation (.PPTX)</span>
-                <div class="ppt-toolbar-actions">
-                    <a id="ppt-fullscreen-btn" class="ppt-btn" href="./PORTOFOLIO_IRWANSYAH_2.pptx" target="_blank" rel="noopener"><i class="fas fa-expand"></i> Fullscreen</a>
-                    <a id="ppt-download-btn" class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download><i class="fas fa-download"></i> Download PPTX</a>
+        <div id="portfolio-pdf" class="pdf-container">
+            <div class="pdf-toolbar">
+                <span class="pdf-toolbar-title"><i class="fas fa-file-pdf" style="color:var(--primary-color);"></i> Portfolio Document (4 Pages)</span>
+                <div class="pdf-toolbar-actions">
+                    <a id="pdf-open-btn" class="pdf-btn" href="./Irwansyah%20Portfolio%20-%20Field%20Network%20%26%20Enterprise%20Infrastructure%20Engineer.pdf" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Open Fullscreen</a>
+                    <a id="pdf-download-btn" class="pdf-btn pdf-btn-primary" href="./Irwansyah%20Portfolio%20-%20Field%20Network%20%26%20Enterprise%20Infrastructure%20Engineer.pdf" download><i class="fas fa-download"></i> Download PDF</a>
                 </div>
             </div>
-            <div class="ppt-frame-wrapper">
-                <iframe id="ppt-iframe" title="Irwansyah Portfolio Presentation" allowfullscreen></iframe>
-                <div id="ppt-local-fallback" class="ppt-local-fallback">
-                    <i class="fas fa-file-powerpoint" style="font-size: 44px; color: var(--primary-color);"></i>
-                    <p id="ppt-fallback-text" style="max-width: 460px; font-size: 14px;">Memuat presentasi...</p>
-                    <a id="ppt-fallback-download" class="ppt-btn ppt-btn-primary" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download PPTX</a>
-                </div>
+            <div id="pdf-pages" class="pdf-pages-box">
+                <div id="pdf-status" class="pdf-status">Loading portfolio pages...</div>
             </div>
         </div>
         <div class="portfolio-note">
-            Having trouble viewing the slides? <a id="ppt-note-link" href="./PORTOFOLIO_IRWANSYAH_2.pptx" download>Download Portfolio PPTX here</a>.
+            Having trouble viewing the document? <a id="pdf-note-link" href="./Irwansyah%20Portfolio%20-%20Field%20Network%20%26%20Enterprise%20Infrastructure%20Engineer.pdf" download>Download Portfolio PDF here</a>.
         </div>
     </section>
 
@@ -350,71 +346,32 @@
 
     <script>
         (async function () {
-            const candidateFiles = [
-                'PORTOFOLIO_IRWANSYAH_2.pptx',
-                'portofolio_irwansyah_2.pptx',
-                'PORTOFOLIO_IRWANSYAH.pptx',
-                'portofolio_irwansyah.pptx'
-            ];
+            const pdfFileName = 'Irwansyah Portfolio - Field Network & Enterprise Infrastructure Engineer.pdf';
+            const pdfUrl = './' + encodeURIComponent(pdfFileName);
 
-            const iframe = document.getElementById('ppt-iframe');
-            const fallback = document.getElementById('ppt-local-fallback');
-            const fallbackText = document.getElementById('ppt-fallback-text');
-            const fullscreenBtn = document.getElementById('ppt-fullscreen-btn');
-            const downloadBtn = document.getElementById('ppt-download-btn');
-            const fallbackDownload = document.getElementById('ppt-fallback-download');
-            const noteLink = document.getElementById('ppt-note-link');
+            const container = document.getElementById('pdf-pages');
+            const statusEl = document.getElementById('pdf-status');
 
-            const isPublicHttp = window.location.protocol.startsWith('http') &&
-                !['localhost', '127.0.0.1'].includes(window.location.hostname);
+            try {
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+                statusEl.remove();
 
-            if (!isPublicHttp) {
-                iframe.style.display = 'none';
-                fallback.style.display = 'flex';
-                fallbackText.textContent = 'Microsoft 365 Viewer hanya berjalan setelah halaman di-hosting online (GitHub Pages). Unduh file di bawah untuk membuka secara lokal:';
-                return;
-            }
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    const viewport = page.getViewport({ scale: 1.7 });
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
 
-            // Pastikan base directory selalu berakhir dengan '/' meskipun URL diakses tanpa trailing slash
-            let cleanPath = window.location.pathname;
-            if (cleanPath.endsWith('.html')) {
-                cleanPath = cleanPath.substring(0, cleanPath.lastIndexOf('/') + 1);
-            } else if (!cleanPath.endsWith('/')) {
-                cleanPath += '/';
-            }
-            const baseDir = window.location.origin + cleanPath;
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    container.appendChild(canvas);
 
-            let resolvedUrl = null;
-            for (const fileName of candidateFiles) {
-                const testUrl = baseDir + encodeURIComponent(fileName);
-                try {
-                    const res = await fetch(testUrl, { method: 'HEAD' });
-                    if (res.ok) {
-                        resolvedUrl = testUrl;
-                        break;
-                    }
-                } catch (e) {
-                    // Lanjut cek kandidat berikutnya
+                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
                 }
+            } catch (err) {
+                statusEl.innerHTML = 'File <strong>' + pdfFileName + '</strong> belum ditemukan di folder repository yang sama.<br>Pastikan file PDF sudah di-upload sejajar dengan <code>index.html</code> di GitHub.';
             }
-
-            if (!resolvedUrl) {
-                iframe.style.display = 'none';
-                fallback.style.display = 'flex';
-                fallbackText.innerHTML = 'File <strong>PORTOFOLIO_IRWANSYAH_2.pptx</strong> belum ditemukan di repository <code>' + baseDir + '</code>. Pastikan file sudah di-upload sejajar dengan <code>index.html</code>.';
-                return;
-            }
-
-            // Sync semua tombol download ke URL file yang terdeteksi
-            downloadBtn.href = resolvedUrl;
-            fallbackDownload.href = resolvedUrl;
-            noteLink.href = resolvedUrl;
-
-            const embedUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(resolvedUrl);
-            const viewUrl = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(resolvedUrl);
-
-            iframe.src = embedUrl;
-            fullscreenBtn.href = viewUrl;
         })();
     </script>
 
